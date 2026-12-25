@@ -1,0 +1,41 @@
+
+name: Build AflatoonAudio Dylib
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          git clone --depth 1 https://github.com/theos/theos.git "$THEOS"
+        env:
+          THEOS: ${{ runner.temp }}/theos
+
+      - name: Install iOS SDK
+        run: |
+          git clone --depth 1 https://github.com/theos/sdks.git "$THEOS/sdks"
+        env:
+          THEOS: ${{ runner.temp }}/theos
+
+      - name: Build Dylib
+        run: |
+          export THEOS="${RUNNER_TEMP}/theos"
+          cd AflatoonAudio/Theos
+          make clean
+          make package FINALPACKAGE=1
+
+      - name: Upload Dylib Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AflatoonAudio-Dylib
+          path: AflatoonAudio/Theos/packages/*.deb
+          if-no-files-found: error
