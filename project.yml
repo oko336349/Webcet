@@ -1,0 +1,35 @@
+name: AflatoonAudio
+options:
+  bundleIdPrefix: com.aflatoon
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  WebRTC:
+    url: https://github.com/stasel/WebRTC.git
+    branch: latest
+  AgoraRtcEngine_iOS:
+    url: https://github.com/AgoraIO/AgoraRtcEngine_iOS
+    from: "4.5.0"
+targets:
+  AflatoonAudio:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aflatoon.audio
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "AflatoonAudio uses the microphone for live voice chat."
+        INFOPLIST_KEY_UIBackgroundModes:
+          - audio
+        SWIFT_VERSION: "5.9"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: WebRTC
+        product: WebRTC
+      - package: AgoraRtcEngine_iOS
+        product: RtcBasic
