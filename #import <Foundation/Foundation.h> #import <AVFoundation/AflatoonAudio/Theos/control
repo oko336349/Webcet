@@ -1,0 +1,9 @@
+Package: com.aflatoon.audio.bridge
+Name: AflatoonAudioBridge
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: App-owned audio session bridge for AflatoonAudio
+Maintainer: Aflatoon
+Author: Aflatoon
+Section: Libraries
+Depends: firmware (>= 15.0)
